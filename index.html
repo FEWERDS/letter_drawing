@@ -30,17 +30,76 @@
         <div class="nebula rose-quartz-glow"></div>
         <div class="nebula soft-gold-glow"></div>
 
-        <img src="letter_box2.png" alt="Flying Mailbox" class="center-image">
+        <!-- Skip Button (top right) -->
+        <button id="skipAnimationBtn" class="skip-btn" aria-label="Skip Animation">Skip ➔</button>
+
+        <div class="mailbox-container">
+            <img src="letter_box2.png" alt="Flying Mailbox" class="mailbox-base">
+            <div class="mailbox-screen-container">
+                <img src="full.jpeg" alt="Mailbox Screen" class="mailbox-screen">
+            </div>
+        </div>
 
         <div class="bottom-overlay" aria-label="Controls">
             <div class="star-circle" aria-hidden="true">
                 <canvas id="starCircle"></canvas>
             </div>
+            <!-- Warehouse Button (left edge of circle) -->
+            <button id="warehouseBtn" class="sub-btn sub-btn-left" aria-label="Warehouse Records">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="21 8 21 21 3 21 3 8"></polyline>
+                    <rect x="1" y="3" width="22" height="5"></rect>
+                    <line x1="10" y1="12" x2="14" y2="12"></line>
+                </svg>
+            </button>
+            
             <button id="playAnimationBtn" class="play-btn">play</button>
+            
+            <!-- Search/View Button (right edge of circle) -->
+            <button id="searchBtn" class="sub-btn sub-btn-right" aria-label="View Details">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Warehouse History Modal -->
+    <div id="warehouseModal" class="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2>📦 我的倉庫 (抽卡紀錄)</h2>
+                <button class="modal-close" id="closeWarehouseBtn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="warehouseList" class="records-list">
+                    <!-- Dynamic history content goes here -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="clearRecordsBtn" class="clear-btn">清除紀錄</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Zoom Detail Modal -->
+    <div id="detailModal" class="modal-overlay">
+        <div class="modal-card detail-card">
+            <div class="modal-header">
+                <h2 id="detailTitle">🔍 抽卡詳細內容</h2>
+                <button class="modal-close" id="closeDetailBtn">&times;</button>
+            </div>
+            <div class="modal-body detail-body">
+                <div class="zoom-image-container">
+                    <img id="detailImage" src="letter_paper.png" alt="Letter Paper" />
+                    <div id="detailText" class="detail-paper-text"></div>
+                </div>
+                <p id="detailTime" class="draw-time-text"></p>
+            </div>
         </div>
     </div>
 
     <script src="script.js"></script>
 </body>
-
 </html>
